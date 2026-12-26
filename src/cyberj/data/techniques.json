@@ -1,0 +1,51 @@
+{
+  "ftp": [
+    "Try anonymous login (user: anonymous, any password) and list/download files.",
+    "Check the banner for the exact server/version, then searchsploit it.",
+    "If writable, consider uploading to a web root if one is shared."
+  ],
+  "ssh": [
+    "Note the version banner and searchsploit it for known CVEs.",
+    "Try default/weak credentials for discovered usernames.",
+    "Look for exposed private keys elsewhere in the engagement."
+  ],
+  "smb": [
+    "List shares with a null session (smbclient -L -N) and enum4linux -a.",
+    "Mount or browse readable shares for credentials and config files.",
+    "Check the version for EternalBlue-class CVEs (MS17-010) via nmap NSE."
+  ],
+  "http": [
+    "Fingerprint the stack (whatweb), then dir-brute (feroxbuster/gobuster).",
+    "Run nikto and nuclei for known issues and misconfigurations.",
+    "Review source, robots.txt, and comments for hidden paths and creds.",
+    "If a CMS is detected (e.g., WordPress), run the CMS-specific scanner."
+  ],
+  "https": [
+    "Check TLS config with sslscan (weak protocols, expired/self-signed certs).",
+    "Inspect the certificate for internal hostnames to add to your scope/hosts.",
+    "Proceed with the same web checks as http."
+  ],
+  "dns": [
+    "Attempt a zone transfer (AXFR) for the domain.",
+    "Enumerate subdomains and record types with dnsrecon.",
+    "Add any discovered hostnames to /etc/hosts for vhost access."
+  ],
+  "mysql": [
+    "Try default credentials (root with empty/weak password).",
+    "Check the version banner and searchsploit it.",
+    "If accessible, enumerate databases and look for app credentials."
+  ],
+  "rdp": [
+    "Check for NLA and known CVEs (e.g., BlueKeep) for the version.",
+    "Try discovered credentials; avoid aggressive brute force that locks accounts."
+  ],
+  "snmp": [
+    "Try common community strings (public/private) with snmpwalk.",
+    "Enumerate system info, processes, and users via SNMP."
+  ],
+  "wordpress": [
+    "Enumerate users, plugins, and themes with wpscan.",
+    "Check plugin/theme versions against known vulnerabilities.",
+    "Try weak admin credentials against wp-login.php (authorized only)."
+  ]
+}
