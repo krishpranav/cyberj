@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint & test (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies (locked)
+        run: uv sync --frozen --extra dev --python ${{ matrix.python-version }}
+
+      - name: Ruff (lint)
+        run: uv run --python ${{ matrix.python-version }} ruff check src tests
+
+      - name: Black (format check)
+        run: uv run --python ${{ matrix.python-version }} black --check src tests
+
+      - name: isort (import order check)
+        run: uv run --python ${{ matrix.python-version }} isort --check-only src tests
+
+      - name: Pytest (with coverage)
+        run: uv run --python ${{ matrix.python-version }} pytest --cov=src/cyberj --cov-report=term-missing
+
+  build:
+    name: Build & smoke-test package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Build sdist and wheel
+        run: uv build
+
+      - name: List artifacts
+        run: ls -la dist
+
+      - name: Install the wheel into a clean environment
+        run: |
+          uv venv /tmp/smoke
+          uv pip install --python /tmp/smoke/bin/python dist/*.whl
+
+      - name: Smoke-test the console script
+        run: /tmp/smoke/bin/cyberj --help

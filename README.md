@@ -1,5 +1,7 @@
 # CyberJ
 
+[![CI](https://github.com/krishpranav/cyberj/actions/workflows/ci.yml/badge.svg)](https://github.com/krishpranav/cyberj/actions/workflows/ci.yml)
+
 CyberJ is a local, Claude-Code-style **penetration-testing reconnaissance agent CLI**. It runs a tool-calling loop over a local model (via [Ollama](https://ollama.com)) that orchestrates real security scanners against targets **you are authorized to test**, correlates what they find, and reports the vulnerabilities with severity and suggested next steps.
 
 Everything runs on your machine. Nothing about your targets or findings is sent to a third party.
