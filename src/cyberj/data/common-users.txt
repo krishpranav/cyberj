@@ -1,0 +1,14 @@
+root
+admin
+administrator
+user
+test
+guest
+oracle
+ftp
+www-data
+postgres
+mysql
+sysadmin
+operator
+service
